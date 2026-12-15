@@ -66,5 +66,5 @@ CUDA 13.0.88、GCC 13.3.0、2 vCPU。5 个 lab 全部编译通过、全部 PASS�
   （当前访存顺序下 shared memory 本来就没有 32-way bank conflict，padding 只增加了占用），文档里如实记录了这一点。
 - T4 是 `sm_75`：支持 WMMA FP16，但没有 Ampere 的 TF32/BF16 Tensor Core 与 `cp.async`；不要用 T4 的 FP64 指标下结论。
 - Colab 共享 T4 上单次计时有明显抖动（同一份代码多次运行可差 10%~20%），对比时以同一次运行的同一批数据为准。
-- 相关 fork 分支 `edidada/study` 上的 CUDA 13 兼容修复（`memoryClockRate` → `cudaDeviceGetAttribute`）见
+- 相关 fork 分支 `edidada/main` 上的 CUDA 13 兼容修复（`memoryClockRate` → `cudaDeviceGetAttribute`）见
   langnote 的路线记录；本仓库自身不依赖这些修复。
