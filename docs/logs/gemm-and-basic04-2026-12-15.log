@@ -1,0 +1,460 @@
+=== GPU Hardware Organization ===
+
+Found 1 CUDA device(s)
+
+Device 0: Tesla T4
+  Compute Capability: 7.5
+  SMs (Multiprocessors): 40
+  Warp Size: 32 threads
+  Max Threads per SM: 1024
+  Max Threads per Block: 1024
+  Max Dimensions of a Block: (1024, 1024, 64)
+  Max Dimensions of a Grid: (2147483647, 65535, 65535)
+
+  === Memory Hierarchy ===
+  Total Global Memory: 14.56 GB
+  Shared Memory per Block: 48 KB
+  Registers per Block: 65536
+  L2 Cache Size: 4096 KB
+  Memory Clock Rate: 5001 MHz
+  Memory Bus Width: 256 bits
+  Peak Memory Bandwidth: 320.06 GB/s
+
+
+=== Thread/Block/Grid Hierarchy ===
+
+Launching kernel with Grid(4,4,4) and Block(4,4,4)...
+Total threads: 4096
+
+Thread ID: 800, Position: (0,0,2) in Block (0,3,0) of Grid (4,4,4)
+Thread ID: 4000, Position: (0,0,2) in Block (2,3,3) of Grid (4,4,4)
+Thread ID: 2400, Position: (0,0,2) in Block (1,1,2) of Grid (4,4,4)
+Thread ID: 3200, Position: (0,0,0) in Block (2,0,3) of Grid (4,4,4)
+Thread ID: 0, Position: (0,0,0) in Block (0,0,0) of Grid (4,4,4)
+Thread ID: 1600, Position: (0,0,0) in Block (1,2,1) of Grid (4,4,4)
+Thread ID: 100, Position: (0,1,2) in Block (1,0,0) of Grid (4,4,4)
+Thread ID: 3300, Position: (0,1,2) in Block (3,0,3) of Grid (4,4,4)
+Thread ID: 1700, Position: (0,1,2) in Block (2,2,1) of Grid (4,4,4)
+Thread ID: 2500, Position: (0,1,0) in Block (3,1,2) of Grid (4,4,4)
+Thread ID: 900, Position: (0,1,0) in Block (2,3,0) of Grid (4,4,4)
+Thread ID: 2600, Position: (0,2,2) in Block (0,2,2) of Grid (4,4,4)
+Thread ID: 3400, Position: (0,2,0) in Block (1,1,3) of Grid (4,4,4)
+Thread ID: 1000, Position: (0,2,2) in Block (3,3,0) of Grid (4,4,4)
+Thread ID: 1800, Position: (0,2,0) in Block (0,3,1) of Grid (4,4,4)
+Thread ID: 200, Position: (0,2,0) in Block (3,0,0) of Grid (4,4,4)
+Thread ID: 2700, Position: (0,3,0) in Block (2,2,2) of Grid (4,4,4)
+Thread ID: 1100, Position: (0,3,0) in Block (1,0,1) of Grid (4,4,4)
+Thread ID: 300, Position: (0,3,2) in Block (0,1,0) of Grid (4,4,4)
+Thread ID: 3500, Position: (0,3,2) in Block (2,1,3) of Grid (4,4,4)
+Thread ID: 1900, Position: (0,3,2) in Block (1,3,1) of Grid (4,4,4)
+Thread ID: 2000, Position: (0,0,1) in Block (3,3,1) of Grid (4,4,4)
+Thread ID: 3600, Position: (0,0,1) in Block (0,2,3) of Grid (4,4,4)
+Thread ID: 400, Position: (0,0,1) in Block (2,1,0) of Grid (4,4,4)
+Thread ID: 1200, Position: (0,0,3) in Block (2,0,1) of Grid (4,4,4)
+Thread ID: 2800, Position: (0,0,3) in Block (3,2,2) of Grid (4,4,4)
+Thread ID: 2100, Position: (0,1,3) in Block (0,0,2) of Grid (4,4,4)
+Thread ID: 500, Position: (0,1,3) in Block (3,1,0) of Grid (4,4,4)
+Thread ID: 2900, Position: (0,1,1) in Block (1,3,2) of Grid (4,4,4)
+Thread ID: 3700, Position: (0,1,3) in Block (1,2,3) of Grid (4,4,4)
+Thread ID: 1300, Position: (0,1,1) in Block (0,1,1) of Grid (4,4,4)
+Thread ID: 1400, Position: (0,2,3) in Block (1,1,1) of Grid (4,4,4)
+Thread ID: 3000, Position: (0,2,3) in Block (2,3,2) of Grid (4,4,4)
+Thread ID: 2200, Position: (0,2,1) in Block (2,0,2) of Grid (4,4,4)
+Thread ID: 3800, Position: (0,2,1) in Block (3,2,3) of Grid (4,4,4)
+Thread ID: 600, Position: (0,2,1) in Block (1,2,0) of Grid (4,4,4)
+Thread ID: 1500, Position: (0,3,1) in Block (3,1,1) of Grid (4,4,4)
+Thread ID: 700, Position: (0,3,3) in Block (2,2,0) of Grid (4,4,4)
+Thread ID: 2300, Position: (0,3,3) in Block (3,0,2) of Grid (4,4,4)
+Thread ID: 3100, Position: (0,3,1) in Block (0,0,3) of Grid (4,4,4)
+Thread ID: 3900, Position: (0,3,3) in Block (0,3,3) of Grid (4,4,4)
+
+=== Memory Coalescing Demonstration ===
+
+Memory access timing:
+  Elapsed time: 0.166 ms
+  Note: Coalesced access is typically much faster than non-coalesced access.
+  However, this simplified example may not show a large difference.
+
+=== Shared Memory Demonstration ===
+
+Shared memory allows threads in a block to share data.
+First few output values (should be sums of adjacent input values):
+  output[0] = 1.0
+  output[1] = 3.0
+  output[2] = 5.0
+  output[3] = 7.0
+  output[4] = 9.0
+
+=== Warp Execution Demonstration ===
+
+Warp and lane IDs for a subset of threads:
+  Thread   0: Warp 10000, Lane  0
+  Thread  32: Warp 10001, Lane  0
+  Thread  64: Warp 10002, Lane  0
+  Thread  96: Warp 10003, Lane  0
+  Thread 128: Warp 10004, Lane  0
+  Thread 160: Warp 10005, Lane  0
+  Thread 192: Warp 10006, Lane  0
+  Thread 224: Warp 10007, Lane  0
+
+Note on warp divergence:
+  When threads within a warp take different paths (diverge),
+  the warp executes both paths, masking threads as appropriate.
+  This reduces efficiency. The kernel demonstrates this with
+  different operations for first and second half of each warp.
+
+=== Register Usage Demonstration ===
+
+The register usage kernel intentionally uses many registers per thread.
+This can be verified with the compiler option --ptxas-options=-v
+High register usage may limit occupancy (active warps per SM).
+
+=== Memory Types Demonstration ===
+
+CUDA offers several memory types with different characteristics:
+  - Global memory: Large, high latency, accessible by all threads
+  - Shared memory: Small, low latency, accessible by threads in a block
+  - Constant memory: Small, cached, read-only, accessible by all threads
+  - Local memory: Per-thread, spills to global memory
+  - Registers: Fastest, limited number per thread
+
+=== Program Complete ===
+===FP32===
+Device Name: Tesla T4
+Memory Size: 14.5632 GB
+Peak Bandwitdh: 320.064 GB/s
+
+Matrix Size: M = 4096 N = 4096 K = 4096
+Matrix A: 4096 x 4096 Leading Dimension Size = 4096
+Matrix B: 4096 x 4096 Leading Dimension Size = 4096
+Matrix C: 4096 x 4096 Leading Dimension Size = 4096
+
+Custom GEMM Kernel V00
+cuBLAS GEMM Kernel Performance
+Latency: 19.7001 ms
+Effective Bandwidth: 10.2196 GB/s
+Effective TFLOPS: 6.97655 TFLOPS
+Custom GEMM Kernel Performance
+Latency: 2231.8 ms
+Effective Bandwidth: 0.0902081 GB/s
+Effective TFLOPS: 0.0615821 TFLOPS
+Custom GEMM VS cuBLAS GEMM Performance: 0.882701%
+
+Custom GEMM Kernel V01
+cuBLAS GEMM Kernel Performance
+Latency: 24.62 ms
+Effective Bandwidth: 8.17735 GB/s
+Effective TFLOPS: 5.5824 TFLOPS
+Custom GEMM Kernel Performance
+Latency: 230.404 ms
+Effective Bandwidth: 0.873796 GB/s
+Effective TFLOPS: 0.596512 TFLOPS
+Custom GEMM VS cuBLAS GEMM Performance: 10.6856%
+
+Custom GEMM Kernel V02
+cuBLAS GEMM Kernel Performance
+Latency: 22.5717 ms
+Effective Bandwidth: 8.91943 GB/s
+Effective TFLOPS: 6.089 TFLOPS
+Custom GEMM Kernel Performance
+Latency: 146.672 ms
+Effective Bandwidth: 1.37263 GB/s
+Effective TFLOPS: 0.937048 TFLOPS
+Custom GEMM VS cuBLAS GEMM Performance: 15.3892%
+
+Custom GEMM Kernel V02 Vectorized
+cuBLAS GEMM Kernel Performance
+Latency: 23.1637 ms
+Effective Bandwidth: 8.69147 GB/s
+Effective TFLOPS: 5.93337 TFLOPS
+Custom GEMM Kernel Performance
+Latency: 218.193 ms
+Effective Bandwidth: 0.922702 GB/s
+Effective TFLOPS: 0.629898 TFLOPS
+Custom GEMM VS cuBLAS GEMM Performance: 10.6162%
+
+Custom GEMM Kernel V03
+cuBLAS GEMM Kernel Performance
+Latency: 23.0093 ms
+Effective Bandwidth: 8.7498 GB/s
+Effective TFLOPS: 5.9732 TFLOPS
+Custom GEMM Kernel Performance
+Latency: 69.5174 ms
+Effective Bandwidth: 2.89606 GB/s
+Effective TFLOPS: 1.97704 TFLOPS
+Custom GEMM VS cuBLAS GEMM Performance: 33.0986%
+
+Custom GEMM Kernel V03 Vectorized
+cuBLAS GEMM Kernel Performance
+Latency: 22.1972 ms
+Effective Bandwidth: 9.06989 GB/s
+Effective TFLOPS: 6.19171 TFLOPS
+Custom GEMM Kernel Performance
+Latency: 117.15 ms
+Effective Bandwidth: 1.71854 GB/s
+Effective TFLOPS: 1.17319 TFLOPS
+Custom GEMM VS cuBLAS GEMM Performance: 18.9477%
+
+Custom GEMM Kernel V04
+cuBLAS GEMM Kernel Performance
+Latency: 22.9601 ms
+Effective Bandwidth: 8.76853 GB/s
+Effective TFLOPS: 5.98598 TFLOPS
+Custom GEMM Kernel Performance
+Latency: 36.1999 ms
+Effective Bandwidth: 5.56152 GB/s
+Effective TFLOPS: 3.79666 TFLOPS
+Custom GEMM VS cuBLAS GEMM Performance: 63.4259%
+
+Custom GEMM Kernel V04 Vectorized
+cuBLAS GEMM Kernel Performance
+Latency: 22.9666 ms
+Effective Bandwidth: 8.76608 GB/s
+Effective TFLOPS: 5.98431 TFLOPS
+Custom GEMM Kernel Performance
+Latency: 36.2367 ms
+Effective Bandwidth: 5.55587 GB/s
+Effective TFLOPS: 3.79281 TFLOPS
+Custom GEMM VS cuBLAS GEMM Performance: 63.3792%
+
+Custom GEMM Kernel V05
+cuBLAS GEMM Kernel Performance
+Latency: 23.5468 ms
+Effective Bandwidth: 8.55004 GB/s
+Effective TFLOPS: 5.83683 TFLOPS
+Custom GEMM Kernel Performance
+Latency: 43.4266 ms
+Effective Bandwidth: 4.63602 GB/s
+Effective TFLOPS: 3.16486 TFLOPS
+Custom GEMM VS cuBLAS GEMM Performance: 54.2222%
+
+Custom GEMM Kernel V05 Vectorized
+cuBLAS GEMM Kernel Performance
+Latency: 23.0279 ms
+Effective Bandwidth: 8.74271 GB/s
+Effective TFLOPS: 5.96836 TFLOPS
+Custom GEMM Kernel Performance
+Latency: 37.2756 ms
+Effective Bandwidth: 5.40102 GB/s
+Effective TFLOPS: 3.6871 TFLOPS
+Custom GEMM VS cuBLAS GEMM Performance: 61.7774%
+
+Custom GEMM Kernel V06
+cuBLAS GEMM Kernel Performance
+Latency: 22.4702 ms
+Effective Bandwidth: 8.9597 GB/s
+Effective TFLOPS: 6.11649 TFLOPS
+Custom GEMM Kernel Performance
+Latency: 40.3055 ms
+Effective Bandwidth: 4.99501 GB/s
+Effective TFLOPS: 3.40993 TFLOPS
+Custom GEMM VS cuBLAS GEMM Performance: 55.7498%
+
+Custom GEMM Kernel V06 Vectorized
+cuBLAS GEMM Kernel Performance
+Latency: 24.3851 ms
+Effective Bandwidth: 8.25614 GB/s
+Effective TFLOPS: 5.63619 TFLOPS
+Custom GEMM Kernel Performance
+Latency: 32.086 ms
+Effective Bandwidth: 6.27459 GB/s
+Effective TFLOPS: 4.28345 TFLOPS
+Custom GEMM VS cuBLAS GEMM Performance: 75.9991%
+
+Custom GEMM Kernel V06 Vectorized Double Buffered
+cuBLAS GEMM Kernel Performance
+Latency: 25.3297 ms
+Effective Bandwidth: 7.94825 GB/s
+Effective TFLOPS: 5.42601 TFLOPS
+Custom GEMM Kernel Performance
+Latency: 33.0682 ms
+Effective Bandwidth: 6.08823 GB/s
+Effective TFLOPS: 4.15623 TFLOPS
+Custom GEMM VS cuBLAS GEMM Performance: 76.5983%
+
+===FP16===
+Device Name: Tesla T4
+Memory Size: 14.5632 GB
+Peak Bandwitdh: 320.064 GB/s
+
+Matrix Size: M = 4096 N = 4096 K = 4096
+Matrix A: 4096 x 4096 Leading Dimension Size = 4096
+Matrix B: 4096 x 4096 Leading Dimension Size = 4096
+Matrix C: 4096 x 4096 Leading Dimension Size = 4096
+
+Custom GEMM Kernel V00
+cuBLAS GEMM Kernel Performance
+Latency: 2.45341 ms
+Effective Bandwidth: 82.06 GB/s
+Effective TFLOPS: 56.0196 TFLOPS
+Custom GEMM Kernel Performance
+Latency: 2231.61 ms
+Effective Bandwidth: 0.0902159 GB/s
+Effective TFLOPS: 0.0615874 TFLOPS
+Custom GEMM VS cuBLAS GEMM Performance: 0.109939%
+
+Custom GEMM Kernel V01
+cuBLAS GEMM Kernel Performance
+Latency: 3.2607 ms
+Effective Bandwidth: 61.7433 GB/s
+Effective TFLOPS: 42.1501 TFLOPS
+Custom GEMM Kernel Performance
+Latency: 226.407 ms
+Effective Bandwidth: 0.889225 GB/s
+Effective TFLOPS: 0.607044 TFLOPS
+Custom GEMM VS cuBLAS GEMM Performance: 1.4402%
+
+Custom GEMM Kernel V02
+cuBLAS GEMM Kernel Performance
+Latency: 2.85491 ms
+Effective Bandwidth: 70.5194 GB/s
+Effective TFLOPS: 48.1412 TFLOPS
+Custom GEMM Kernel Performance
+Latency: 135.32 ms
+Effective Bandwidth: 1.48778 GB/s
+Effective TFLOPS: 1.01566 TFLOPS
+Custom GEMM VS cuBLAS GEMM Performance: 2.10975%
+
+Custom GEMM Kernel V02 Vectorized
+cuBLAS GEMM Kernel Performance
+Latency: 2.94864 ms
+Effective Bandwidth: 68.2778 GB/s
+Effective TFLOPS: 46.611 TFLOPS
+Custom GEMM Kernel Performance
+Latency: 234.948 ms
+Effective Bandwidth: 0.856897 GB/s
+Effective TFLOPS: 0.584975 TFLOPS
+Custom GEMM VS cuBLAS GEMM Performance: 1.25502%
+
+Custom GEMM Kernel V03
+cuBLAS GEMM Kernel Performance
+Latency: 3.33325 ms
+Effective Bandwidth: 60.3995 GB/s
+Effective TFLOPS: 41.2327 TFLOPS
+Custom GEMM Kernel Performance
+Latency: 55.7972 ms
+Effective Bandwidth: 3.60818 GB/s
+Effective TFLOPS: 2.46319 TFLOPS
+Custom GEMM VS cuBLAS GEMM Performance: 5.97386%
+
+Custom GEMM Kernel V03 Vectorized
+cuBLAS GEMM Kernel Performance
+Latency: 3.2727 ms
+Effective Bandwidth: 61.5169 GB/s
+Effective TFLOPS: 41.9955 TFLOPS
+Custom GEMM Kernel Performance
+Latency: 163.732 ms
+Effective Bandwidth: 1.22961 GB/s
+Effective TFLOPS: 0.839417 TFLOPS
+Custom GEMM VS cuBLAS GEMM Performance: 1.99882%
+
+Custom GEMM Kernel V04
+cuBLAS GEMM Kernel Performance
+Latency: 2.65882 ms
+Effective Bandwidth: 75.7204 GB/s
+Effective TFLOPS: 51.6918 TFLOPS
+Custom GEMM Kernel Performance
+Latency: 22.6017 ms
+Effective Bandwidth: 8.90757 GB/s
+Effective TFLOPS: 6.0809 TFLOPS
+Custom GEMM VS cuBLAS GEMM Performance: 11.7638%
+
+Custom GEMM Kernel V04 Vectorized
+cuBLAS GEMM Kernel Performance
+Latency: 2.85856 ms
+Effective Bandwidth: 70.4294 GB/s
+Effective TFLOPS: 48.0798 TFLOPS
+Custom GEMM Kernel Performance
+Latency: 18.7967 ms
+Effective Bandwidth: 10.7108 GB/s
+Effective TFLOPS: 7.31188 TFLOPS
+Custom GEMM VS cuBLAS GEMM Performance: 15.2078%
+
+Custom GEMM Kernel V05
+cuBLAS GEMM Kernel Performance
+Latency: 2.54179 ms
+Effective Bandwidth: 79.2066 GB/s
+Effective TFLOPS: 54.0717 TFLOPS
+Custom GEMM Kernel Performance
+Latency: 28.244 ms
+Effective Bandwidth: 7.12813 GB/s
+Effective TFLOPS: 4.86614 TFLOPS
+Custom GEMM VS cuBLAS GEMM Performance: 8.99942%
+
+Custom GEMM Kernel V05 Vectorized
+cuBLAS GEMM Kernel Performance
+Latency: 2.64912 ms
+Effective Bandwidth: 75.9975 GB/s
+Effective TFLOPS: 51.881 TFLOPS
+Custom GEMM Kernel Performance
+Latency: 15.4206 ms
+Effective Bandwidth: 13.0557 GB/s
+Effective TFLOPS: 8.91266 TFLOPS
+Custom GEMM VS cuBLAS GEMM Performance: 17.1791%
+
+Custom GEMM Kernel V06
+cuBLAS GEMM Kernel Performance
+Latency: 2.44934 ms
+Effective Bandwidth: 82.1961 GB/s
+Effective TFLOPS: 56.1126 TFLOPS
+Custom GEMM Kernel Performance
+Latency: 27.116 ms
+Effective Bandwidth: 7.42464 GB/s
+Effective TFLOPS: 5.06856 TFLOPS
+Custom GEMM VS cuBLAS GEMM Performance: 9.03284%
+
+Custom GEMM Kernel V06 Vectorized
+cuBLAS GEMM Kernel Performance
+Latency: 4.27622 ms
+Effective Bandwidth: 47.0805 GB/s
+Effective TFLOPS: 32.1403 TFLOPS
+Custom GEMM Kernel Performance
+Latency: 20.0788 ms
+Effective Bandwidth: 10.0268 GB/s
+Effective TFLOPS: 6.84498 TFLOPS
+Custom GEMM VS cuBLAS GEMM Performance: 21.2972%
+
+Custom GEMM Kernel V06 Vectorized Double Buffered
+cuBLAS GEMM Kernel Performance
+Latency: 5.48048 ms
+Effective Bandwidth: 36.7352 GB/s
+Effective TFLOPS: 25.0779 TFLOPS
+Custom GEMM Kernel Performance
+Latency: 23.9337 ms
+Effective Bandwidth: 8.41184 GB/s
+Effective TFLOPS: 5.74248 TFLOPS
+Custom GEMM VS cuBLAS GEMM Performance: 22.8986%
+
+Custom GEMM Kernel V07
+cuBLAS GEMM Kernel Performance
+Latency: 4.51747 ms
+Effective Bandwidth: 44.5662 GB/s
+Effective TFLOPS: 30.4239 TFLOPS
+Custom GEMM Kernel Performance
+Latency: 16.3328 ms
+Effective Bandwidth: 12.3265 GB/s
+Effective TFLOPS: 8.41489 TFLOPS
+Custom GEMM VS cuBLAS GEMM Performance: 27.6588%
+
+Custom GEMM Kernel V07 Vectorized
+cuBLAS GEMM Kernel Performance
+Latency: 4.32541 ms
+Effective Bandwidth: 46.5451 GB/s
+Effective TFLOPS: 31.7748 TFLOPS
+Custom GEMM Kernel Performance
+Latency: 13.8752 ms
+Effective Bandwidth: 14.5098 GB/s
+Effective TFLOPS: 9.90539 TFLOPS
+Custom GEMM VS cuBLAS GEMM Performance: 31.1737%
+
+Custom GEMM Kernel V07 Vectorized Double Buffered
+cuBLAS GEMM Kernel Performance
+Latency: 4.34704 ms
+Effective Bandwidth: 46.3135 GB/s
+Effective TFLOPS: 31.6167 TFLOPS
+Custom GEMM Kernel Performance
+Latency: 14.2009 ms
+Effective Bandwidth: 14.177 GB/s
+Effective TFLOPS: 9.67817 TFLOPS
+Custom GEMM VS cuBLAS GEMM Performance: 30.611%
+

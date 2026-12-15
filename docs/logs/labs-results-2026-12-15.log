@@ -1,0 +1,116 @@
+===== ENV =====
+Tesla T4, 580.82.07, 15360 MiB, 7.5
+Build cuda_13.0.r13.0/compiler.36424714_0
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+nproc: 2
+
+##### CASE: matmul-1024
+Device: Tesla T4 (sm_75)
+SMs: 40, warp size: 32, threads/SM: 1024
+Global memory: 14.56 GiB, peak bandwidth: 320.1 GB/s
+Shared memory/block: 48.0 KiB, L2: 4096 KiB
+
+Matrix size: 1024 x 1024 (4.0 MiB per matrix)
+
+Performance (n = 1024):
+  kernel                        ms      GFLOP/s
+  naive                      4.825        445.0
+  tiled                      3.391        633.3
+  tiled_padded               4.379        490.4
+  cublas                     0.591       3632.4
+
+Correctness (vs cuBLAS):
+  naive                  max_abs_err=1.038e-03 max_rel_err=5.015e-06 -> PASS
+  tiled                  max_abs_err=1.038e-03 max_rel_err=5.015e-06 -> PASS
+  tiled_padded           max_abs_err=1.038e-03 max_rel_err=5.015e-06 -> PASS
+
+Best custom kernel (tiled): 3.391 ms vs cuBLAS 0.591 ms (cuBLAS 5.74x faster)
+EXIT_CODE: 0
+DURATION_MS: 734
+
+##### CASE: matmul-2048
+Device: Tesla T4 (sm_75)
+SMs: 40, warp size: 32, threads/SM: 1024
+Global memory: 14.56 GiB, peak bandwidth: 320.1 GB/s
+Shared memory/block: 48.0 KiB, L2: 4096 KiB
+
+Matrix size: 2048 x 2048 (16.0 MiB per matrix)
+
+Performance (n = 2048):
+  kernel                        ms      GFLOP/s
+  naive                     28.690        598.8
+  tiled                     19.107        899.1
+  tiled_padded              23.974        716.6
+  cublas                     2.615       6568.8
+
+Correctness (vs cuBLAS):
+  naive                  max_abs_err=2.380e-03 max_rel_err=4.211e-06 -> PASS
+  tiled                  max_abs_err=2.380e-03 max_rel_err=4.211e-06 -> PASS
+  tiled_padded           max_abs_err=2.380e-03 max_rel_err=4.211e-06 -> PASS
+
+Best custom kernel (tiled): 19.107 ms vs cuBLAS 2.615 ms (cuBLAS 7.31x faster)
+EXIT_CODE: 0
+DURATION_MS: 1240
+
+##### CASE: reduce-16m
+Device: Tesla T4 (sm_75)
+SMs: 40, warp size: 32, threads/SM: 1024
+Global memory: 14.56 GiB, peak bandwidth: 320.1 GB/s
+Shared memory/block: 48.0 KiB, L2: 4096 KiB
+
+Reducing 16777216 floats (64.0 MiB)
+
+Reference (CPU double): 4194288.424
+kernel                          time    bandwidth
+  single_block              2.198 ms     30.53 GB/s sum=4194288.500 rel_err=1.82e-08 PASS
+  multi_block_atomic        0.244 ms    275.38 GB/s sum=4194288.500 rel_err=1.82e-08 PASS
+  warp_shuffle              0.242 ms    277.58 GB/s sum=4194288.250 rel_err=4.14e-08 PASS
+EXIT_CODE: 0
+DURATION_MS: 392
+
+##### CASE: transpose-4096
+Device: Tesla T4 (sm_75)
+SMs: 40, warp size: 32, threads/SM: 1024
+Global memory: 14.56 GiB, peak bandwidth: 320.1 GB/s
+Shared memory/block: 48.0 KiB, L2: 4096 KiB
+
+Transposing 4096 x 4096 floats (64.0 MiB per matrix)
+
+kernel                     time         GB/s    correct
+naive                   1.318 ms     101.9       PASS
+tiled_padded            0.676 ms     198.6       PASS
+EXIT_CODE: 0
+DURATION_MS: 829
+
+##### CASE: streams
+Device: Tesla T4 (sm_75)
+SMs: 40, warp size: 32, threads/SM: 1024
+Global memory: 14.56 GiB, peak bandwidth: 320.1 GB/s
+Shared memory/block: 48.0 KiB, L2: 4096 KiB
+
+Vector add: 16777216 floats in 4 chunks of 4194304 (16.0 MiB each)
+
+Results:
+  sequential (1 stream)       16.899 ms
+  pipelined (4 streams)       13.436 ms
+  speedup: 1.26x
+  correctness: PASS
+EXIT_CODE: 0
+DURATION_MS: 761
+
+##### CASE: gemm-wmma-1024
+Device: Tesla T4 (sm_75)
+SMs: 40, warp size: 32, threads/SM: 1024
+Global memory: 14.56 GiB, peak bandwidth: 320.1 GB/s
+Shared memory/block: 48.0 KiB, L2: 4096 KiB
+
+WMMA FP16 GEMM: 1024 x 1024 (16x16x16 tiles, FP32 accumulate)
+
+  latency:      1.568 ms
+  throughput:   1.37 TFLOPS (FP16 inputs, FP32 accumulate)
+  max_abs_err:  6.195e-03
+  max_rel_err:  2.168e-05 -> PASS
+EXIT_CODE: 0
+DURATION_MS: 5185
+
+results written to build/results.log
